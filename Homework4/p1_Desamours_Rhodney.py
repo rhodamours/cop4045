@@ -2,8 +2,6 @@ m = 2**32
 a = 22695477
 c = 1
 
-# (a * x + c) % m
-
 class RndSeq():
     
     def __init__(self, x0, n):
@@ -30,10 +28,10 @@ class RndSeq():
         return (a * x + c) % m
 
 def rnd_gen(x0, n):
-    x = x0
+    x = (a * x0 + c) % m
     i = 1
     
-    yield (a * x + c) % m
+    yield x
     
     while True:
         if n >= 0 and i >= n:
@@ -50,6 +48,6 @@ def main():
     
     gen = rnd_gen(2, 10)
     print("\nList created with generator: " + str(list(gen)))
-
+    
 if __name__ == '__main__':
     main()
