@@ -40,7 +40,6 @@ def rnd_gen(x0, n):
         yield x
         i += 1
     
-
 def main():
     gen_class = RndSeq(2, 10)
     it = iter(gen_class)
